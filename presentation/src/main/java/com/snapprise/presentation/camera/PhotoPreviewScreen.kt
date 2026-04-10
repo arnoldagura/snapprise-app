@@ -44,16 +44,17 @@ fun PhotoPreviewScreen(
     onKeep: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Main preview
         Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxHeight(),
+                .fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
             if (photos.isNotEmpty() && currentIndex < photos.size) {
@@ -70,94 +71,87 @@ fun PhotoPreviewScreen(
             }
         }
 
-        Spacer(modifier = Modifier.width(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Right panel: thumbnails + actions
-        Column(
-            modifier = Modifier
-                .width(200.dp)
-                .fillMaxHeight(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            if (isStrip && photos.size > 1) {
-                Text(
-                    text = "${photos.size} photos",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Thumbnail strip
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    itemsIndexed(photos) { index, uri ->
-                        val isSelected = index == currentIndex
-                        Surface(
-                            onClick = { onSelectPhoto(index) },
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier
-                                .size(60.dp)
-                                .then(
-                                    if (isSelected) {
-                                        Modifier.border(
-                                            2.dp,
-                                            MaterialTheme.colorScheme.primary,
-                                            RoundedCornerShape(8.dp)
-                                        )
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                        ) {
-                            AsyncImage(
-                                model = uri,
-                                contentDescription = "Photo ${index + 1}",
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(RoundedCornerShape(8.dp)),
-                                contentScale = ContentScale.Crop
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-            }
-
+        // Thumbnail strip for multi-shot
+        if (isStrip && photos.size > 1) {
             Text(
-                text = "Happy with your photo?",
+                text = "${photos.size} photos",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                itemsIndexed(photos) { index, uri ->
+                    val isSelected = index == currentIndex
+                    Surface(
+                        onClick = { onSelectPhoto(index) },
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .size(60.dp)
+                            .then(
+                                if (isSelected) {
+                                    Modifier.border(
+                                        2.dp,
+                                        MaterialTheme.colorScheme.primary,
+                                        RoundedCornerShape(8.dp)
+                                    )
+                                } else {
+                                    Modifier
+                                }
+                            )
+                    ) {
+                        AsyncImage(
+                            model = uri,
+                            contentDescription = "Photo ${index + 1}",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(8.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+
+        // Actions
+        Text(
+            text = "Happy with your photo?",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            SnappriseOutlinedButton(
+                text = "Retake",
+                onClick = { onRetake(currentIndex) }
+            )
 
             SnappriseButton(
                 text = "Keep",
-                onClick = onKeep,
-                modifier = Modifier.fillMaxWidth()
+                onClick = onKeep
             )
+        }
 
-            Spacer(modifier = Modifier.height(12.dp))
+        if (isStrip) {
+            Spacer(modifier = Modifier.height(8.dp))
 
             SnappriseOutlinedButton(
-                text = "Retake This",
-                onClick = { onRetake(currentIndex) },
-                modifier = Modifier.fillMaxWidth()
+                text = "Retake All",
+                onClick = onRetakeAll
             )
-
-            if (isStrip) {
-                Spacer(modifier = Modifier.height(12.dp))
-
-                SnappriseOutlinedButton(
-                    text = "Retake All",
-                    onClick = onRetakeAll,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }

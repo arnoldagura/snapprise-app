@@ -156,7 +156,7 @@ fun CameraScreen(
             )
         }
 
-        // Controls sidebar (right side for landscape tablet)
+        // Controls bar (bottom for portrait tablet)
         CameraControls(
             state = state,
             onCapture = {
@@ -171,8 +171,8 @@ fun CameraScreen(
             onChangeCaptureMode = viewModel::setCaptureMode,
             onBack = onBack,
             modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .fillMaxHeight()
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
                 .padding(16.dp)
         )
 
@@ -203,11 +203,27 @@ private fun CameraControls(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceEvenly
     ) {
+        // Back button
+        Surface(
+            onClick = onBack,
+            modifier = Modifier.size(48.dp),
+            shape = CircleShape,
+            color = Color.White.copy(alpha = 0.2f)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = "←",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White
+                )
+            }
+        }
+
         // Flash toggle
         IconButton(onClick = onCycleFlash) {
             Icon(
@@ -222,21 +238,7 @@ private fun CameraControls(
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Camera toggle
-        IconButton(onClick = onToggleCamera) {
-            Icon(
-                imageVector = Icons.Default.Cameraswitch,
-                contentDescription = "Switch camera",
-                tint = Color.White,
-                modifier = Modifier.size(32.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Shutter button
+        // Shutter button (center, largest)
         Surface(
             onClick = onCapture,
             modifier = Modifier.size(80.dp),
@@ -254,23 +256,18 @@ private fun CameraControls(
             }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Back button
-        Surface(
-            onClick = onBack,
-            modifier = Modifier.size(48.dp),
-            shape = CircleShape,
-            color = Color.White.copy(alpha = 0.2f)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(
-                    text = "←",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.White
-                )
-            }
+        // Camera toggle
+        IconButton(onClick = onToggleCamera) {
+            Icon(
+                imageVector = Icons.Default.Cameraswitch,
+                contentDescription = "Switch camera",
+                tint = Color.White,
+                modifier = Modifier.size(32.dp)
+            )
         }
+
+        // Spacer for balance
+        Spacer(modifier = Modifier.size(48.dp))
     }
 }
 

@@ -185,7 +185,7 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/arno
 activity#com.snapprise.MainActivity
 ADDED from /Users/arnold/Documents/work/snapprise-android/app/src/main/AndroidManifest.xml:22:9-36:20
 	android:screenOrientation
-		ADDED from /Users/arnold/Documents/work/snapprise-android/app/src/main/AndroidManifest.xml:25:13-50
+		ADDED from /Users/arnold/Documents/work/snapprise-android/app/src/main/AndroidManifest.xml:25:13-49
 	android:lockTaskMode
 		ADDED from /Users/arnold/Documents/work/snapprise-android/app/src/main/AndroidManifest.xml:29:13-50
 	android:launchMode
